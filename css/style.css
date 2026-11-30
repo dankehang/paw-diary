@@ -1,0 +1,304 @@
+/* ============ 爪印记 · 移动端样式 ============ */
+:root{
+  --bg:#FFF7F0; --card:#FFFFFF; --primary:#FF8A5B; --primary-deep:#F2703A;
+  --primary-soft:#FFF0E7; --accent:#FFB84D; --mint:#5BC5A7; --mint-soft:#E6F7F1;
+  --blue:#5AA9E6; --blue-soft:#E8F3FC; --purple:#9B8CF0; --purple-soft:#EFECFD;
+  --pink:#F27BA6; --pink-soft:#FDECF3; --red:#E8544E; --red-soft:#FDECEB;
+  --text:#3A2E28; --muted:#A08F84; --line:#F1E7DF;
+  --shadow:0 6px 20px rgba(180,120,80,.08); --shadow-sm:0 2px 10px rgba(180,120,80,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  background:#EFE6DE; color:var(--text); font-size:15px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,p{margin:0}
+
+.app{
+  position:relative;max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.05);
+}
+
+/* ---- App Bar ---- */
+.appbar{
+  background:linear-gradient(135deg,#FF9A6B,#FF7A4D);
+  padding:calc(env(safe-area-inset-top) + 20px) 20px 22px;color:#fff;
+  border-radius:0 0 26px 26px;
+}
+.appbar-title{display:flex;align-items:center;gap:11px}
+.appbar-logo{width:40px;height:40px;background:rgba(255,255,255,.22);border-radius:13px;display:flex;align-items:center;justify-content:center}
+.appbar-logo svg{width:24px;height:24px;fill:#fff;stroke:none}
+.appbar h1{font-size:19px;font-weight:700;letter-spacing:.5px}
+.appbar p{font-size:11.5px;opacity:.85;margin-top:1px}
+
+main{padding:0 16px}
+.page{display:none;animation:fade .28s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---- Hero 卡片 ---- */
+.hero-card{margin-top:-2px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;position:relative;overflow:hidden}
+.hero-empty{padding:14px 4px;text-align:center}
+.hero-empty .hero-avatar{width:76px;height:76px;margin:0 auto 12px;font-size:34px}
+.hero-empty h3{font-size:16px;margin-bottom:6px}
+.hero-empty p{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.hero-main{display:flex;align-items:center;gap:14px}
+.hero-avatar{
+  width:74px;height:74px;border-radius:22px;flex-shrink:0;overflow:hidden;
+  background:var(--primary-soft);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:34px
+}
+.hero-avatar img{width:100%;height:100%;object-fit:cover}
+.hero-info{flex:1;min-width:0}
+.hero-name{font-size:21px;font-weight:800;display:flex;align-items:center;gap:6px}
+.hero-name .gender{font-size:15px}
+.hero-name .gender.male{color:var(--blue)} .hero-name .gender.female{color:var(--pink)}
+.hero-meta{font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-edit{padding:7px;border-radius:10px;color:var(--muted);background:var(--bg)}
+.hero-edit svg{width:17px;height:17px}
+.hero-stats{display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.hero-stat{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:9px 4px}
+.hero-stat b{display:block;font-size:17px;font-weight:800;color:var(--primary-deep)}
+.hero-stat span{font-size:10.5px;color:var(--muted)}
+
+/* ---- Section ---- */
+.section{margin-top:22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;padding:0 2px}
+.section-head h2{font-size:15.5px;font-weight:700}
+.section-sub{font-size:11.5px;color:var(--muted)}
+.text-btn{display:flex;align-items:center;gap:1px;font-size:11.5px;color:var(--primary)}
+.text-btn svg{width:13px;height:13px}
+
+/* ---- 快捷打卡 ---- */
+.quick-checkin{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.quick-item{background:var(--card);border-radius:15px;padding:12px 4px 10px;text-align:center;box-shadow:var(--shadow-sm);transition:.15s}
+.quick-item:active{transform:scale(.94)}
+.quick-icon{width:42px;height:42px;margin:0 auto 7px;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative}
+.quick-icon svg{width:21px;height:21px}
+.quick-label{font-size:11.5px;color:var(--muted)}
+.quick-item.done .quick-label{color:var(--mint);font-weight:600}
+.quick-check{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.quick-check svg{width:10px;height:10px;stroke-width:3}
+
+/* ---- 提醒卡片 ---- */
+.reminder-card{display:flex;align-items:center;gap:11px;background:var(--card);border-radius:14px;padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+.reminder-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reminder-icon svg{width:19px;height:19px}
+.reminder-info{flex:1;min-width:0}
+.reminder-title{font-size:13.5px;font-weight:600}
+.reminder-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.badge.danger{background:var(--red-soft);color:var(--red)}
+.badge.warn{background:#FFF3DF;color:#D98B1A}
+.badge.ok{background:var(--mint-soft);color:var(--mint)}
+
+/* ---- 时间线 ---- */
+.timeline-item{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.timeline-item:last-child::before{display:none}
+.timeline-dot{width:36px;height:36px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;z-index:1}
+.timeline-dot svg{width:18px;height:18px}
+.timeline-body{flex:1;min-width:0;padding-top:2px}
+.timeline-title{font-size:13px;font-weight:600}
+.timeline-note{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timeline-time{font-size:10.5px;color:var(--muted);margin-top:3px}
+
+/* ---- 通用空状态 ---- */
+.empty{text-align:center;padding:30px 16px;color:var(--muted)}
+.empty-icon{width:56px;height:56px;border-radius:18px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.empty-icon svg{width:26px;height:26px}
+.empty p{font-size:12.5px}
+
+/* ---- 页面标题 ---- */
+.page-head{padding:22px 2px 4px}
+.page-head h2{font-size:22px;font-weight:800}
+.page-head p{font-size:12px;color:var(--muted);margin-top:3px}
+.page-head-row{display:flex;align-items:center;justify-content:space-between}
+.round-add{width:40px;height:40px;border-radius:14px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,138,91,.35)}
+.round-add svg{width:21px;height:21px;stroke-width:2.4}
+
+/* ---- 打卡统计 ---- */
+.stats-row{display:flex;gap:9px;margin-top:16px}
+.stat-card{flex:1;background:var(--card);border-radius:14px;padding:12px 6px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-card b{display:block;font-size:20px;font-weight:800;color:var(--primary-deep)}
+.stat-card span{font-size:10.5px;color:var(--muted)}
+
+/* ---- 打卡格子 ---- */
+.checkin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.checkin-item{background:var(--card);border-radius:15px;padding:13px 4px 11px;text-align:center;box-shadow:var(--shadow-sm);transition:.15s}
+.checkin-item:active{transform:scale(.94)}
+.checkin-item .ci-icon{width:44px;height:44px;margin:0 auto 7px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.checkin-item .ci-icon svg{width:22px;height:22px}
+.checkin-item .ci-label{font-size:11.5px;color:var(--text)}
+
+/* ---- 日历 ---- */
+.calendar{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-head b{font-size:14px}
+.cal-nav{display:flex;gap:4px}
+.cal-nav button{width:28px;height:28px;border-radius:8px;color:var(--muted);display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.cal-nav svg{width:15px;height:15px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow{font-size:10.5px;color:var(--muted);padding:4px 0}
+.cal-day{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12.5px;border-radius:10px;color:var(--text)}
+.cal-day.other{color:#D8CCC2}
+.cal-day.today{background:var(--primary-soft);color:var(--primary-deep);font-weight:800}
+.cal-day.has::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--primary)}
+.cal-day.today.has::after{background:var(--primary-deep)}
+
+/* ---- 记录列表行 ---- */
+.record-row{display:flex;align-items:center;gap:11px;background:var(--card);border-radius:14px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+.record-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.record-icon svg{width:19px;height:19px}
+.record-main{flex:1;min-width:0}
+.record-title{font-size:13.5px;font-weight:600}
+.record-sub{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record-right{font-size:11px;color:var(--muted);text-align:right;flex-shrink:0}
+.record-del{color:var(--muted);padding:4px;margin-left:2px}
+.record-del svg{width:16px;height:16px}
+.day-group-title{font-size:12px;color:var(--muted);font-weight:600;margin:16px 2px 8px}
+
+/* ---- 相册 ---- */
+.album-summary{display:flex;gap:9px;margin-top:16px}
+.album-summary .stat-card b{color:var(--pink)}
+.album-grid{columns:2;column-gap:10px;margin-top:16px}
+.album-card{break-inside:avoid;background:var(--card);border-radius:15px;overflow:hidden;margin-bottom:10px;box-shadow:var(--shadow-sm);position:relative}
+.album-card img{width:100%;display:block}
+.album-cap{padding:9px 11px;font-size:11.5px;color:var(--text)}
+.album-cap .album-date{font-size:10px;color:var(--muted);margin-top:2px}
+.album-del{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center}
+.album-del svg{width:14px;height:14px}
+.album-group-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:18px 2px 10px}
+
+/* ---- 健康提醒横幅 ---- */
+.health-alert{margin-top:16px}
+.health-banner{display:flex;align-items:center;gap:11px;background:linear-gradient(120deg,#FFF3DF,#FFEBD2);border-radius:15px;padding:14px;color:#B57316}
+.health-banner svg{width:22px;height:22px;flex-shrink:0}
+.health-banner b{font-size:13px}
+.health-banner p{font-size:11.5px;opacity:.85;margin-top:2px}
+.health-banner.calm{background:linear-gradient(120deg,var(--mint-soft),#DDF3EA);color:#2E9C7E}
+
+/* ---- 筛选标签 ---- */
+.filter-tabs{display:flex;gap:7px;margin:18px 0 4px;overflow-x:auto;padding-bottom:4px}
+.filter-tab{white-space:nowrap;padding:7px 14px;border-radius:20px;font-size:12px;background:var(--card);color:var(--muted);box-shadow:var(--shadow-sm)}
+.filter-tab.active{background:var(--primary);color:#fff;font-weight:600}
+
+/* ---- 健康卡片 ---- */
+.health-card{background:var(--card);border-radius:15px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.health-card-top{display:flex;align-items:center;gap:10px}
+.health-card-top .record-icon{width:40px;height:40px}
+.health-card-title{font-size:14px;font-weight:700;flex:1}
+.health-card-meta{font-size:11.5px;color:var(--muted);margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.health-card-meta span{display:flex;align-items:center;gap:4px}
+.health-card-meta svg{width:13px;height:13px}
+.health-card-note{font-size:11.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+
+/* ---- 档案页 ---- */
+.profile-hero{background:linear-gradient(135deg,#FF9A6B,#FF7A4D);border-radius:var(--radius);padding:22px 18px;color:#fff;margin-top:16px;display:flex;align-items:center;gap:15px;box-shadow:var(--shadow)}
+.profile-hero .hero-avatar{background:rgba(255,255,255,.25);color:#fff;width:80px;height:80px;font-size:36px}
+.profile-hero h3{font-size:21px;font-weight:800}
+.profile-hero p{font-size:12px;opacity:.85;margin-top:3px}
+.info-card{background:var(--card);border-radius:var(--radius);padding:6px 16px;margin-top:14px;box-shadow:var(--shadow)}
+.info-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+.info-row:last-child{border-bottom:none}
+.info-label{font-size:12.5px;color:var(--muted)}
+.info-value{font-size:13.5px;font-weight:600}
+.data-tools{display:flex;gap:10px}
+.tool-btn{flex:1;background:var(--card);border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--primary);box-shadow:var(--shadow-sm);font-size:12px}
+.tool-btn svg{width:22px;height:22px}
+.data-hint{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
+
+/* ---- 底部导航 ---- */
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  display:flex;justify-content:space-around;align-items:flex-end;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 20px rgba(120,80,50,.07);z-index:50;
+}
+.tab{width:20%;display:flex;flex-direction:column;align-items:center;gap:3px;color:#B4A49A;font-size:10.5px;padding:4px 0}
+.tab svg{width:22px;height:22px}
+.tab.active{color:var(--primary);font-weight:700}
+.tab-add{
+  width:52px;height:52px;border-radius:50%;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin-top:-24px;
+  box-shadow:0 6px 16px rgba(255,138,91,.45);border:4px solid var(--bg);flex-shrink:0
+}
+.tab-add svg{width:24px;height:24px;stroke-width:2.6}
+
+/* ---- 弹窗 ---- */
+.modal-mask,.sheet-mask{position:fixed;inset:0;background:rgba(40,28,20,.45);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal-mask.show,.sheet-mask.show{display:flex;animation:maskIn .2s ease}
+@keyframes maskIn{from{opacity:0}to{opacity:1}}
+.modal{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;max-height:88vh;display:flex;flex-direction:column;animation:slideUp .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:16px;font-weight:700}
+.icon-btn{width:32px;height:32px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+.modal-body{padding:18px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.field{margin-bottom:16px}
+.field-label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.input,.textarea,.select{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 13px;font-size:14px;color:var(--text);font-family:inherit;outline:none;transition:.15s}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--primary);background:#fff}
+.textarea{min-height:80px;resize:vertical}
+.field-row{display:flex;gap:12px}
+.field-row .field{flex:1}
+.type-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.type-option{background:var(--bg);border:2px solid transparent;border-radius:14px;padding:11px 3px;text-align:center;transition:.15s}
+.type-option .to-icon{width:38px;height:38px;margin:0 auto 6px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.type-option .to-icon svg{width:20px;height:20px}
+.type-option .to-label{font-size:10.5px;color:var(--muted)}
+.type-option.active{border-color:var(--primary);background:var(--primary-soft)}
+.type-option.active .to-label{color:var(--primary-deep);font-weight:700}
+.modal-actions{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;padding:14px;border-radius:13px;font-size:14px;font-weight:700;text-align:center}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(255,138,91,.3)}
+.btn-ghost{background:var(--bg);color:var(--muted)}
+.btn-danger{background:var(--red-soft);color:var(--red)}
+.btn:active{transform:scale(.98)}
+
+/* ---- 快速添加面板 ---- */
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:10px 20px calc(28px + env(safe-area-inset-bottom));animation:slideUp .28s cubic-bezier(.2,.8,.2,1)}
+.sheet-handle{width:38px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 16px}
+.sheet h3{font-size:16px;text-align:center;margin-bottom:18px}
+.sheet-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sheet-option{background:var(--bg);border-radius:15px;padding:14px 4px;text-align:center}
+.sheet-option .so-icon{width:46px;height:46px;margin:0 auto 8px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.sheet-option .so-icon svg{width:23px;height:23px}
+.sheet-option span{font-size:11.5px;color:var(--text)}
+
+/* ---- Toast ---- */
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:rgba(50,36,28,.92);color:#fff;padding:11px 20px;border-radius:24px;font-size:13px;z-index:200;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- 颜色工具类 ---- */
+.c-orange{background:var(--primary-soft);color:var(--primary)} .c-mint{background:var(--mint-soft);color:var(--mint)}
+.c-blue{background:var(--blue-soft);color:var(--blue)} .c-purple{background:var(--purple-soft);color:var(--purple)}
+.c-pink{background:var(--pink-soft);color:var(--pink)} .c-yellow{background:#FFF3DF;color:#D98B1A}
+.c-red{background:var(--red-soft);color:var(--red)} .c-gray{background:#F0EDEA;color:#8E8076}
+
+/* ---- 云同步卡片 ---- */
+.cloud-card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.cloud-top{display:flex;align-items:center;gap:12px}
+.cloud-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cloud-icon svg{width:24px;height:24px}
+.cloud-info{flex:1;min-width:0}
+.cloud-status{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.cloud-dot{width:8px;height:8px;border-radius:50%;background:#C8BDB4;flex-shrink:0}
+.cloud-dot.on{background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.cloud-dot.syncing{background:var(--accent);animation:pulse 1s infinite}
+.cloud-dot.error{background:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.cloud-desc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.cloud-btn{padding:8px 14px;border-radius:11px;font-size:12px;font-weight:600;background:var(--primary-soft);color:var(--primary-deep);white-space:nowrap}
+.cloud-actions{display:flex;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.cloud-actions button{flex:1;padding:10px;border-radius:11px;font-size:12px;font-weight:600;background:var(--bg);color:var(--text)}
+.cloud-actions button.primary{background:var(--primary);color:#fff}
+.cloud-actions button:disabled{opacity:.5}
